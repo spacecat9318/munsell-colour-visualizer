@@ -13,3 +13,9 @@ By holding hue constant, we can take a 2D slice of the colour space, which is wh
 This program uses the [Oklab colour space](https://bottosson.github.io/posts/oklab/). It uses the matrices in the article to do the colour conversions. 
 
 *When trying to draw with colour components that are above 255 or below 0, Processing will just clamp the values in the valid range. However, the other two colour channels will continue to rise or fall, and in the end it can lead to some pretty fun looking patterns, especially as you scroll through the hues. 
+
+# Screenshots
+
+[Image1](Assets/example1)
+[Image2](Assets/example2)
+[Image3](Assets/example3)
