@@ -16,6 +16,6 @@ This program uses the [Oklab colour space](https://bottosson.github.io/posts/okl
 
 # Screenshots
 
-![Image1](Assets/example1)
-![Image2](Assets/example2)
-![Image3](Assets/example3)
+![Image1](Assets/example1.png)
+![Image2](Assets/example2.png)
+![Image3](Assets/example3.png)
