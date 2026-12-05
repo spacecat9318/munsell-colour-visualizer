@@ -2,7 +2,7 @@
 - Click and drag the mouse left and right to change the hue. 
 - Use the up and down arrow keys to change the value of saturation that is highlighted.
 - Use G to toggle the gamut border.
-- Use O to toggle gamut clipping, which when off will draw colours that are outsid eof the possible gamut of the RGB screen*. Note: not very performant right now.
+- Use O to toggle gamut clipping, which when off will draw colours that are outside of the possible gamut of the RGB screen*. Note: not very performant right now.
 
 
 # What is this?

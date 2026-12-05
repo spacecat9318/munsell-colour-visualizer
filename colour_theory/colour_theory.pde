@@ -11,6 +11,7 @@ void setup() {
   size(1000, 800);
   stroke(color(0, 255, 0));
   textSize(16);
+  textAlign(LEFT, TOP);
   noSmooth();
 }
 
@@ -58,11 +59,27 @@ void draw() {
     //println("Completed in " + dt + "ms");
 
     fill(0);
+
     text(
         "Hue: " + hue + "/6.28" + 
-        "\nMark saturation line: " + (drawSaturationLine ? round(100 * saturationLine) / 100f : "Hidden"), 
-        50, 30
+        "\nMark saturation line: " + (drawSaturationLine ? round(100 * saturationLine) / 100f : "Hidden") + 
+        "\nGamut border: " + drawGamutBorder + 
+        "\nGamut clipping: " + !drawOutOfGamut, 
+        50, 50
     );
+
+    text(
+        "Drag mouse left and right: change hue" +
+        "\nUp and down arrows: change marked saturation band" + 
+        "\nG: toggle gamut border" + 
+        "\nO: toggle gamut clipping", 
+        250, 50
+    );
+
+    color hovered = get(mouseX, mouseY);
+    text("Colour: rgb(" + (int) red(hovered) + ", " + (int) green(hovered) + ", " + (int) blue(hovered) + ")", width - 280, 50);
+    fill(hovered);
+    rect(width - 100, 50, 50, 50);
 }
 
 int[] gamutVertices = new int[resY];
