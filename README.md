@@ -1,5 +1,13 @@
 # How to use
-Click and drag the mouse left and right to change the hue, use the up and down arrow keys to change the value of saturation that is highlighted.
+- Click and drag the mouse left and right to change the hue. 
+- Use the up and down arrow keys to change the value of saturation that is highlighted.
+- Use G to toggle the gamut border.
+- Use O to toggle gamut clipping, which when off will draw colours that are outsid eof the possible gamut of the RGB screen*. Note: not very performant right now.
+
 
 # What is this?
-TODO
+"The Munsell color system is a color space that specifies colors based on three properties of color: hue (basic color), value (lightness), and chroma (color intensity)." [[https://en.wikipedia.org/wiki/Munsell_color_system]]
+
+By holding hue constant, we can take a 2D slice of the colour space, which is what is visualized here. This program illustrates how chroma peaks at different intensities and value (lightness) levels for different hues. For example, yellow is a "bright" colour, so pure (as in rgb(255, 255, 0)) yellow has a peak chroma at a much higher value than blue which is more "dark." Additionally, motivated by how saturation is often confused and even taught as the same as chroma, there is also a line marking colours that have the same (very close) saturation, which can give a better idea of what saturation actually is and how it differs from chroma. 
+
+*When trying to draw with colour components that are above 255 or below 0, Processing will just clamp the values in the valid range. However, the other two colour channels will continue to rise or fall, and in the end it can lead to some pretty fun looking patterns, especially as you scroll through the hues. 

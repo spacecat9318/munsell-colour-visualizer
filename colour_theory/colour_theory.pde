@@ -1,16 +1,16 @@
-int resX = 512;
-int resY = 512;
+int resX = 300;
+int resY = 300;
 
 float hue = 0;
 float saturationLine = 0.1;
-boolean drawOutOfGamut = !true;
+boolean drawSaturationLine = true;
+boolean drawOutOfGamut = false;
 boolean drawGamutBorder = true;
 
 void setup() {
   size(800, 800);
-  strokeWeight(2);
   stroke(color(0, 255, 0));
-  smooth(0);
+  noSmooth();
 }
 
 void mouseDragged() {
@@ -24,10 +24,13 @@ void keyPressed() {
     else if(keyCode == DOWN && saturationLine > 0) {
         saturationLine -= 0.01;
     }
-    else if(key == 'g') {
+    else if (key == 's' || key == 'S') {
+        drawSaturationLine = !drawSaturationLine;
+    }
+    else if(key == 'g' || key == 'G') {
         drawGamutBorder = !drawGamutBorder;
     }
-    else if(key == 'o') {
+    else if(key == 'o' || key == 'O') {
         drawOutOfGamut = !drawOutOfGamut;
     }
 }
@@ -35,23 +38,21 @@ void keyPressed() {
 void draw() {
     background(128);
 
-    // int t = millis();
+    //int t = millis();
 
     pushMatrix();
     translate(50, height - 40);
     scale(1, -1);
-    pushMatrix();
-    // scale(4, 1);
+    scale(2);
     drawMunsell(hue, saturationLine);
-    popMatrix();
     
     if(drawGamutBorder){
         drawGamutBorder(1);
     }
     popMatrix();
 
-    // int dt = millis() - t;
-    // println("Completed in " + dt + "ms");
+    //int dt = millis() - t;
+    //println("Completed in " + dt + "ms");
 
     fill(0);
     text("Hue: " + hue + "/6.28" + "\nMark saturation line: " + round(100 * saturationLine) / 100f, 50, 30);
@@ -113,29 +114,43 @@ void drawMunsell(float hue, float saturationLine) {
                     break;
                 }
             }
-
-            if(saturationLine < 0) { continue; }
-            float saturation = chroma / sqrt(pow(chroma, 2) + pow(L, 2));
-            if(saturation < saturationLine + 0.01 && saturation > saturationLine - 0.01) {
-                fill(color(255));
-                rect(chromaX, lightnessY, 1, 1);
-            }
         }
+    }
+
+    if(drawSaturationLine && saturationLine > 0) {
+        float dTheta = radians(0.5);
+        float satSquarted = pow(saturationLine, 2);
+        float lightestChroma = sqrt(satSquarted / (1 - satSquarted));
+        float theta = atan(1 / lightestChroma);
+        float x1 = 1 / tan(theta + dTheta);
+        float x2 = 1 / tan(theta - dTheta);
+
+        stroke(128);
+        line(0, 0, x1 * resX, resY);
+        line(0, 0, x2 * resX, resY);
     }
 }
 
 void drawGamutBorder(float scaleX) {
     noFill();
     stroke(0);
-    strokeWeight(3);
+    strokeWeight(2);
 
     beginShape();
     vertex(0, 0);
     for(int lightnessY = 0; lightnessY < resY; lightnessY++) {
-        vertex(scaleX * gamutVertices[lightnessY], lightnessY);
+        vertex(scaleX * gamutVertices[lightnessY] + 1, lightnessY);
     }
     vertex(0, resY);
     endShape(CLOSE);
+}
+
+boolean withinDist(float a, float b, float d) {
+    // Is a within d distance of b?
+    if(a < b + d && a > b - d) {
+        return true;
+    }
+    return false;
 }
 
 // float maxChroma(float lightness) {
@@ -145,7 +160,6 @@ void drawGamutBorder(float scaleX) {
 float toLuminance(float r, float g, float b) {
     float linearLuminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
-    // println(linearLuminance);
     return linearLuminance;
 }
 
@@ -153,6 +167,5 @@ float toPerceivedLightness(float r, float g, float b) {
     // float lightness = 0.299 * r + 0.587 * g + 0.114 * b;
     float lightness = sqrt(pow(0.299 * r, 2) + pow(0.587 * g, 2) + pow(0.114 * b, 2));
 
-    // println(linearLuminance);
     return lightness;
 }
