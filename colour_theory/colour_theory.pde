@@ -10,6 +10,7 @@ boolean drawGamutBorder = true;
 void setup() {
   size(800, 800);
   stroke(color(0, 255, 0));
+  textSize(16);
   noSmooth();
 }
 
@@ -21,7 +22,7 @@ void keyPressed() {
     if(keyCode == UP && saturationLine < 1) {
         saturationLine += 0.01;
     }
-    else if(keyCode == DOWN && saturationLine > 0) {
+    else if(keyCode == DOWN && saturationLine > 0.01) {
         saturationLine -= 0.01;
     }
     else if (key == 's' || key == 'S') {
@@ -55,7 +56,11 @@ void draw() {
     //println("Completed in " + dt + "ms");
 
     fill(0);
-    text("Hue: " + hue + "/6.28" + "\nMark saturation line: " + round(100 * saturationLine) / 100f, 50, 30);
+    text(
+        "Hue: " + hue + "/6.28" + 
+        "\nMark saturation line: " + (drawSaturationLine ? round(100 * saturationLine) / 100f : "Hidden"), 
+        50, 30
+    );
 }
 
 int[] gamutVertices = new int[resY];
