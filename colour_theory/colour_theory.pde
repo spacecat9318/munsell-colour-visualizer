@@ -8,7 +8,7 @@ boolean drawOutOfGamut = false;
 boolean drawGamutBorder = true;
 
 void setup() {
-  size(800, 800);
+  size(1000, 800);
   stroke(color(0, 255, 0));
   textSize(16);
   noSmooth();
@@ -42,14 +42,16 @@ void draw() {
     //int t = millis();
 
     pushMatrix();
-    translate(50, height - 40);
+    translate(50, height - 50);
     scale(1, -1);
     scale(2);
-    drawMunsell(hue, saturationLine);
+
+    drawMunsell(hue, saturationLine, 1.5);
     
     if(drawGamutBorder){
-        drawGamutBorder(1);
+        drawGamutBorder(1.5);
     }
+
     popMatrix();
 
     //int dt = millis() - t;
@@ -65,7 +67,7 @@ void draw() {
 
 int[] gamutVertices = new int[resY];
 
-void drawMunsell(float hue, float saturationLine) {
+void drawMunsell(float hue, float saturationLine, float scaleX) {
     // 0 <= hue < 2pi
     // 0 <= saturationLine <= 1
 
@@ -97,7 +99,7 @@ void drawMunsell(float hue, float saturationLine) {
             float bLin = -0.0041960863f * l - 0.7034186147f * m + 1.7076147010f * s;
 
             fill(color(255 * rLin, 255 * gLin, 255 * bLin));
-            rect(chromaX, lightnessY, 1, 1);
+            rect(scaleX * chromaX, lightnessY, scaleX, 1);
 
             // gamut clipping
             if(
@@ -144,7 +146,7 @@ void drawGamutBorder(float scaleX) {
     beginShape();
     vertex(0, 0);
     for(int lightnessY = 0; lightnessY < resY; lightnessY++) {
-        vertex(scaleX * gamutVertices[lightnessY] + 1, lightnessY);
+        vertex(scaleX * gamutVertices[lightnessY] + scaleX, lightnessY);
     }
     vertex(0, resY);
     endShape(CLOSE);
